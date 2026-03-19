@@ -1,0 +1,149 @@
+
+:root {
+  --brand-500: #af4d98;
+  --brand-600: #8e3e7b;
+  --text-main: #1a1a1b;
+  --text-muted: #64748b;
+  --surface: #ffffff;
+  --border-soft: #e2e8f0;
+  --bg-app: #bdc3ca;
+  
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased; 
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background-color: var(--bg-app);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+}
+
+
+.container {
+  background-color: var(--surface);
+  inline-size: 90%; 
+  max-inline-size: 420px;
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-soft);
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+  margin-block: 2rem 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+input, select, button {
+  appearance: none;
+  font: inherit;
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input {
+  height: 3.25rem;
+  padding-inline: 1rem;
+  border: 1.5px solid var(--border-soft);
+  background: #fcfcfd;
+}
+
+input:focus {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+
+.dropdown {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.select-container {
+  flex: 1;
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.select-container:focus-within {
+  border-color: var(--brand-500);
+}
+
+.select-container img {
+  inline-size: 24px;
+  block-size: 24px;
+  object-fit: contain;
+}
+
+.select-container select {
+  border: none;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+
+.msg {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+
+form button {
+  height: 3.5rem;
+  background-color: var(--brand-500);
+  color: white;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+form button:hover {
+  background-color: var(--brand-600);
+  filter: brightness(1.1);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
